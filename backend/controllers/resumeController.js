@@ -1,8 +1,6 @@
 import openai from "../config/openaiConfig.js";
 
-/**
- * Map of supported languages
- */
+
 const languageMap = {
   "en-IN": "English",
   "hi-IN": "Hindi",
@@ -12,9 +10,7 @@ const languageMap = {
   "or-IN": "Odia",
 };
 
-/**
- * Generate a resume for blue-collar or skilled-trade workers
- */
+
 export const generateResume = async (req, res) => {
   try {
     const {
@@ -29,7 +25,7 @@ export const generateResume = async (req, res) => {
 
     const languageName = languageMap[language] || language || "English";
 
-    // 🧰 Tailored prompt for BLUE-COLLAR / TRADE professionals
+   
     const nativePrompt = `
 You are a professional resume writer who specializes in creating resumes for blue-collar workers, technicians, and skilled tradespeople.
 
@@ -70,12 +66,12 @@ You are a professional resume writer who specializes in creating resumes for blu
   "education": [
     { "degree": "", "institution": "", "years": "" }
   ],
-  "achievements": [],
+  "achievements": [],-
   "languages": []
 }
 `;
 
-    // 1️⃣ Generate Resume in Native Language
+   
     const nativeResponse = await openai.chat.completions.create({
       model: "gpt-4o-mini",
       messages: [{ role: "user", content: nativePrompt }],
@@ -85,12 +81,12 @@ You are a professional resume writer who specializes in creating resumes for blu
 
     const nativeResume = JSON.parse(nativeResponse.choices[0].message.content);
 
-    // 2️⃣ Translate to English while keeping structure
+    
     const englishPrompt = `
 Translate the following resume JSON into English. Keep structure and field names identical.
 Return only valid JSON.
 
-${JSON.stringify(nativeResume, null, 2)}
+${JSON.stringify(nativeResume, null, 2)}d
 `;
 
     const englishResponse = await openai.chat.completions.create({
@@ -102,7 +98,7 @@ ${JSON.stringify(nativeResume, null, 2)}
 
     const englishResume = JSON.parse(englishResponse.choices[0].message.content);
 
-    // ✅ Return both bilingual versions
+    
     return res.status(200).json({
       resume_native: nativeResume,
       resume_english: englishResume,
@@ -116,3 +112,15 @@ ${JSON.stringify(nativeResume, null, 2)}
     });
   }
 };
+
+const saveResume  =async (req , res) => {
+  try{
+    
+return res.status(200).json({message:"Resume saved successfully"});
+  
+  }
+  catch(err){
+    console.error("Error saving resume:" , err);
+  }
+}
+

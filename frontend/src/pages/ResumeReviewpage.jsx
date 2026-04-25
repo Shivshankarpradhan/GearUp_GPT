@@ -26,7 +26,7 @@ export default function ResumePreview() {
     language: data.language || "Hindi",
   });
 
-  // 🧠 Generate resume once from backend AI
+  
   useEffect(() => {
     const fetchResume = async () => {
       try {
@@ -46,7 +46,7 @@ export default function ResumePreview() {
     fetchResume();
   }, []);
 
-  // ✅ Google Hindi Transliteration
+
   useEffect(() => {
     const loadGoogleInputTools = () => {
       if (window.google && window.google.elements) {
@@ -91,7 +91,7 @@ export default function ResumePreview() {
     recognition.start();
   };
 
-  // 🧩 Local Edit + Translate
+  
   const handleLocalEdit = async (field, value) => {
     setResume((prev) => {
       const updated = { ...prev };
@@ -113,7 +113,7 @@ export default function ResumePreview() {
     }
   };
 
-  // ➕ Add new section (Experience / Education / Achievements)
+  
   const handleAddSection = (section) => {
     setResume((prev) => {
       const updated = { ...prev };
@@ -131,7 +131,7 @@ export default function ResumePreview() {
     });
   };
 
-  // 🗑️ Delete item
+  //  Delete item
   const handleDeleteItem = (section, index) => {
     setResume((prev) => {
       const updated = { ...prev };
@@ -142,7 +142,7 @@ export default function ResumePreview() {
     });
   };
 
-  // 🧾 Download PDF
+  //  Download PDF
   const downloadPDF = async () => {
   const resumeElement = document.getElementById("resume-preview");
 
@@ -338,13 +338,13 @@ export default function ResumePreview() {
         </div>
       )}
 
-      {/* 🌍 Switch Views */}
+      {/*  Switch Views */}
       <div className="flex gap-4 mb-6">
         <button
           onClick={() => setView("native")}
           className={`px-4 py-2 rounded-lg font-semibold ${view === "native" ? "bg-pink-600" : "bg-gray-700 hover:bg-gray-600"}`}
         >
-          🌍 {editableData.language} Version
+           {editableData.language} Version
         </button>
         <button
           onClick={() => setView("english")}

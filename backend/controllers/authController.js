@@ -13,6 +13,9 @@ export const signup = async (req, res) => {
 
     const newUser = await User.create({ name, email, password: hashedPassword });
     res.status(201).json({ message: "User created successfully", user: newUser });
+
+
+    
   } catch (error) {
     res.status(500).json({ message: "Server error", error });
   }
